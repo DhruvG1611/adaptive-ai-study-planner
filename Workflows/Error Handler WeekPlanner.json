@@ -1,0 +1,67 @@
+{
+  "name": "Error Handler WeekPlanner",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "50cdc79d-c124-4ce2-9b59-d294eecb56ec",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "fromEmail": "uchihasanskar@gmail.com",
+        "toEmail": "dhruv.core@gmail.com",
+        "subject": "=🚨 GATE DA Planner Failed - {{ $json.workflow.name }}",
+        "html": "=<h2>GATE DA Planner - Execution Failed</h2>\n\n<p><b>Workflow:</b>\n{{ $json.workflow.name }}</p>\n\n<p><b>Workflow ID:</b>\n{{ $json.workflow.id }}</p>\n\n<hr>\n\n<h3>Error Details</h3>\n\n<p><b>Failed Node:</b>\n{{ $json.execution?.lastNodeExecuted || \"Trigger / Workflow startup\" }}</p>\n\n<p><b>Error Message:</b><br>\n{{ $json.execution?.error?.message || $json.trigger?.error?.message || \"Unknown error\" }}\n</p>\n\n<hr>\n\n<p><b>Execution ID:</b>\n{{ $json.execution?.id || \"Unavailable\" }}</p>\n\n<p><b>Execution Mode:</b>\n{{ $json.execution?.mode || $json.trigger?.mode || \"Unknown\" }}</p>\n\n<p><b>Execution URL:</b><br>\n<a href=\"{{ $json.execution?.url || '#' }}\">\nOpen Failed Execution\n</a></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        112,
+        0
+      ],
+      "id": "cd061af6-44ec-4b8e-86c0-aef654134ba8",
+      "name": "Send an Email",
+      "webhookId": "590fec83-2527-4dc0-9384-03a81d089dab",
+      "credentials": {
+        "smtp": {
+          "id": "NL7Aq0mt6WYO7J1d",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "093856ea-768f-44ff-b4f5-381702564966",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "196534b61ca506c2ea3270f31765d3ceaa72638a33332895affa4c750981221d"
+  },
+  "nodeGroups": [],
+  "id": "dKkx7V5DcIYP1fzs",
+  "tags": []
+}

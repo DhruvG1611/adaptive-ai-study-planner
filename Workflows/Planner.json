@@ -1,0 +1,1990 @@
+{
+  "name": "Planner",
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "98fb5c55-1591-4de0-9b2b-1b380a444a98",
+          "mode": "list",
+          "cachedResultName": "Week Blueprint",
+          "cachedResultUrl": "https://app.notion.com/p/96dfb74c016140aaa1c22f9bbbb9cd36"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        -592,
+        -608
+      ],
+      "id": "3bda7c3c-5c2b-43c8-930e-eeda3542d50a",
+      "name": "read WEEK BLUEPRINT",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "decc51eb-dae0-42e2-b646-c9783f807bb8",
+          "mode": "list",
+          "cachedResultName": "Study Task Logs",
+          "cachedResultUrl": "https://app.notion.com/p/72d0c3ad97494973a929d2b805177a0c"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        -592,
+        -288
+      ],
+      "id": "02eecbc0-73d1-49b5-9b76-858ecd82dfd7",
+      "name": "read Study Task Logs",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "21ca57c4-c62a-4235-8bc3-5416be25bf7c",
+          "mode": "list",
+          "cachedResultName": "Week Plan",
+          "cachedResultUrl": "https://app.notion.com/p/b5b94c5fa07649b5b43c5a3b0163a00a"
+        },
+        "title": "\tStudy – Stage 1 test",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Category|select",
+              "selectValue": "GATE"
+            },
+            {
+              "key": "hours|number",
+              "numberValue": 1
+            },
+            {
+              "key": "Scheduled Date|date",
+              "date": "2026-11-21T00:00:00"
+            },
+            {
+              "key": "Completed?|checkbox"
+            },
+            {
+              "key": "Schedule Key|rich_text",
+              "textContent": "stage1-test-parent"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        -816,
+        256
+      ],
+      "id": "6abf4e85-ef29-4504-8934-077b79256d1a",
+      "name": "Create Test Parent",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "21ca57c4-c62a-4235-8bc3-5416be25bf7c",
+          "mode": "list",
+          "cachedResultName": "Week Plan",
+          "cachedResultUrl": "https://app.notion.com/p/b5b94c5fa07649b5b43c5a3b0163a00a"
+        },
+        "title": "child test",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Parent item|relation",
+              "relationValue": [
+                "={{ $(\"Create Test Parent\").first().json.id   }}"
+              ]
+            },
+            {
+              "key": "Topic|relation",
+              "relationValue": [
+                "304fb1c7-1fab-4ac2-9ffa-4aa32d292e81"
+              ]
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        -592,
+        256
+      ],
+      "id": "5695884b-5241-41c9-94ce-ad680c3adac0",
+      "name": "child test",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtHour": 22
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1152,
+        -512
+      ],
+      "id": "cea38871-f921-4533-8da2-d7d4dbbf27ac",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -368,
+        -544
+      ],
+      "id": "34365cac-ab36-4f5a-be3b-02204bbe6c57",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst timezone = \"Asia/Kolkata\";\n\n// Get today's date in the specified timezone.\nconst parts = new Intl.DateTimeFormat(\"en-US\", {\n  timeZone: timezone,\n  year: \"numeric\",\n  month: \"2-digit\",\n  day: \"2-digit\"\n}).formatToParts(new Date());\n\nconst dateParts = {};\n\nfor (const part of parts) {\n  if (part.type !== \"literal\") {\n    dateParts[part.type] = part.value;\n  }\n}\n\nconst todayString =\n  `${dateParts.year}-${dateParts.month}-${dateParts.day}`;\n\n// Use UTC for reliable date arithmetic.\nconst today = new Date(`${todayString}T00:00:00.000Z`);\n\nfunction addDays(date, days) {\n  const result = new Date(date);\n  result.setUTCDate(result.getUTCDate() + days);\n  return result;\n}\n\nfunction formatDate(date) {\n  return date.toISOString().slice(0, 10);\n}\n\n// Find Monday of the current calendar week.\nconst weekday = today.getUTCDay();\nconst daysSinceMonday = (weekday + 6) % 7;\n\nconst currentMonday = addDays(today, -daysSinceMonday);\n\n// Upcoming full Monday-Sunday week.\nconst planningMonday = addDays(currentMonday, 7);\nconst planningSunday = addDays(planningMonday, 6);\n\n// Determine the latest fully completed week.\n// On Sunday, the current week has just finished.\n// On other days, use the previous completed week.\nconst completedMonday =\n  weekday === 0\n    ? currentMonday\n    : addDays(currentMonday, -7);\n\nconst completedSunday = addDays(completedMonday, 6);\n\nreturn [{\n  json: {\n    timezone,\n    current_date: todayString,\n\n    completed_week: {\n      week_starting: formatDate(completedMonday),\n      week_ending: formatDate(completedSunday)\n    },\n\n    planning_week: {\n      week_starting: formatDate(planningMonday),\n      week_ending: formatDate(planningSunday)\n    }\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -800,
+        -512
+      ],
+      "id": "ebb4d11d-4021-4409-ac94-f9c429541d93",
+      "name": "Calculate Week Dates"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\nconst topics = data.topics;\nconst assessments = data.childAssessments;\nconst context = data.context;\n\nconst warnings = [...(data.warnings || [])];\n\n// --------------------------------------------------\n// 1. Date helpers\n// --------------------------------------------------\n\nfunction ordinal(date) {\n    if (!date) return null;\n\n    const timestamp = new Date(`${date}T00:00:00Z`).getTime();\n\n    return Number.isFinite(timestamp)\n        ? timestamp / 86400000\n        : null;\n}\n\n\n// --------------------------------------------------\n// 2. Select completed child assessments\n// --------------------------------------------------\n\nconst completedAssessments = assessments.filter(a => {\n\n    // Only process completed child topics.\n    if (a.childCompleted !== true) {\n        return false;\n    }\n\n    // A valid Topic relation is mandatory.\n    if (!a.topicId) {\n        warnings.push(\n            `Missing Topic relation: ${a.session}`\n        );\n        return false;\n    }\n\n    // Warn if Completion date is missing, but do not\n    // exclude the assessment from progress processing.\n    if (!a.completionDate) {\n        warnings.push(\n            `Missing child Completion date: ${a.session}`\n        );\n    }\n\n    return true;\n});\n\n// --------------------------------------------------\n// 3. Group assessments by topic\n// --------------------------------------------------\n\nconst assessmentsByTopic = new Map();\n\nfor (const assessment of completedAssessments) {\n\n    const id = assessment.topicId;\n\n    if (!assessmentsByTopic.has(id)) {\n        assessmentsByTopic.set(id, []);\n    }\n\n    assessmentsByTopic.get(id).push(assessment);\n}\n\n// --------------------------------------------------\n// 4. Calculate final syllabus state\n// --------------------------------------------------\n\nconst updatedTopics = [];\nconst topicUpdates = [];\n\nfor (const topic of topics) {\n\n    const previousStatus = topic.status;\n    const previousReview = topic.lastReviewed;\n\n    let newStatus = previousStatus;\n    let newReview = previousReview;\n\n    const events = assessmentsByTopic.get(topic.id) || [];\n\n    // --------------------------------------------------\n    // Sort completed assessments:\n    // 1. Latest completion date first.\n    // 2. Test before Study on the same date.\n    // 3. Lower score first if date and type are identical.\n    // --------------------------------------------------\n\n    events.sort((a, b) => {\n\n        const dateA = a.completionDate || a.scheduledDate;\n        const dateB = b.completionDate || b.scheduledDate;\n\n        const difference = ordinal(dateB) - ordinal(dateA);\n\n        if (difference !== 0) return difference;\n\n        if (a.sessionType !== b.sessionType) {\n            return a.sessionType === \"Test\" ? -1 : 1;\n        }\n\n        const scoreA = Number.isFinite(Number(a.childScore))\n            ? Number(a.childScore)\n            : 3;\n\n        const scoreB = Number.isFinite(Number(b.childScore))\n            ? Number(b.childScore)\n            : 3;\n\n        return scoreA - scoreB;\n    });\n\n    const latest = events[0];\n\n    // --------------------------------------------------\n    // 5. Apply latest completed child assessment\n    // --------------------------------------------------\n\n    if (latest) {\n\n        const eventDate = latest.completionDate || latest.scheduledDate;\n\n        const eventOrdinal = ordinal(eventDate);\n        const previousOrdinal = ordinal(previousReview);\n\n        // Do not overwrite a more recent historical review.\n        if (\n            eventOrdinal !== null &&\n            (\n                previousOrdinal === null ||\n                eventOrdinal >= previousOrdinal\n            )\n        ) {\n\n            // Individual child score.\n            // Preserve the existing default of 3 if empty.\n            const score = (\n                latest.childScore !== null &&\n                latest.childScore !== undefined &&\n                latest.childScore !== \"\"\n            )\n                ? Number(latest.childScore)\n                : 3;\n\n            if (!Number.isFinite(score) || score < 0 || score > 5) {\n                warnings.push(\n                    `Invalid child score for topic: ${topic.name}`\n                );\n            } else {\n\n                // Study assessment\n                if (latest.sessionType === \"Study\") {\n                    newStatus = score >= 4\n                        ? \"Practiced\"\n                        : \"Needs revision\";\n                }\n\n                // Test assessment\n                else if (latest.sessionType === \"Test\") {\n                    newStatus = score >= 4\n                        ? \"Confident\"\n                        : \"Needs revision\";\n                }\n\n                else {\n                    warnings.push(\n                        `Unknown session type for ${topic.name}: ${latest.sessionType}`\n                    );\n                }\n\n                // Only the actual child Completion date\n                // can update Last reviewed.\n                if (latest.completionDate) {\n                    newReview = latest.completionDate;\n                }\n            }\n        }\n    }\n\n    // --------------------------------------------------\n    // 6. Apply time-based revision rules\n    // --------------------------------------------------\n\n    if (newReview) {\n\n        const elapsedDays =\n            ordinal(context.currentDate) - ordinal(newReview);\n\n        if (elapsedDays < 0) {\n            warnings.push(\n                `Future Last reviewed date: ${topic.name}`\n            );\n        }\n\n        else if (\n            newStatus === \"Practiced\" &&\n            elapsedDays >= 14\n        ) {\n            newStatus = \"Needs revision\";\n        }\n\n        else if (\n            newStatus === \"Confident\" &&\n            elapsedDays >= 30\n        ) {\n            newStatus = \"Test\";\n        }\n    }\n\n    // --------------------------------------------------\n    // 7. Build updated topic\n    // --------------------------------------------------\n\n    const updated = {\n        ...topic,\n        previousStatus,\n        previousLastReviewed: previousReview,\n        status: newStatus,\n        lastReviewed: newReview\n    };\n\n    updatedTopics.push(updated);\n\n    if (\n        newStatus !== previousStatus ||\n        newReview !== previousReview\n    ) {\n        topicUpdates.push({\n            pageId: topic.id,\n            topic: topic.name,\n            oldStatus: previousStatus,\n            newStatus,\n            oldLastReviewed: previousReview,\n            newLastReviewed: newReview\n        });\n    }\n}\n\n// --------------------------------------------------\n// 8. Return results\n// --------------------------------------------------\n\nreturn [{\n    json: {\n        context,\n\n        updatedTopics,\n\n        topicUpdates,\n\n        summary: {\n            syllabusTopics: topics.length,\n            assessmentsReceived: assessments.length,\n            completedAssessmentsInCompletedWeek: completedAssessments.length,\n            incompleteAssessmentsIgnored:\n                assessments.filter(a => a.childCompleted !== true).length,\n            topicsChanged: topicUpdates.length,\n            topicsUnchanged: topics.length - topicUpdates.length\n        },\n\n        warnings\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -176,
+        -800
+      ],
+      "id": "12973e46-fcb0-414b-9a07-49ddd7477c92",
+      "name": "Resolve Topic Progress"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst records = $input.all().map(item => item.json);\n\n// ======================================================\n// 1. DATE CONTEXT\n// ======================================================\n\nconst dateContext = $(\"Calculate Week Dates\").first().json;\n\nconst context = {\n    timezone: dateContext.timezone,\n    currentDate: dateContext.current_date,\n    completedWeek: dateContext.completed_week,\n    planningWeek: dateContext.planning_week\n};\n\nif (!context.completedWeek || !context.planningWeek) {\n    throw new Error(\"Missing weekly date context.\");\n}\n\n// ======================================================\n// 2. HELPER FUNCTIONS\n// ======================================================\n\nfunction getDate(value) {\n    if (!value) return null;\n\n    if (typeof value === \"string\") {\n        return value.slice(0, 10);\n    }\n\n    if (typeof value === \"object\") {\n        const date = value.start || value.date?.start;\n        return date ? String(date).slice(0, 10) : null;\n    }\n\n    return null;\n}\n\nfunction getNumber(value, fallback = null) {\n    if (value === null || value === undefined || value === \"\") {\n        return fallback;\n    }\n\n    const number = Number(value);\n\n    return Number.isFinite(number) ? number : fallback;\n}\n\nfunction getBoolean(value) {\n    return value === true || value === 1 || value === \"true\";\n}\n\nfunction getText(value) {\n    if (value === null || value === undefined) return null;\n\n    if (typeof value === \"string\" || typeof value === \"number\") {\n        return String(value);\n    }\n\n    if (typeof value === \"object\") {\n        return value.name || value.title || value.plain_text || null;\n    }\n\n    return null;\n}\n\n// Handles Notion relation output as arrays of IDs,\n// objects containing IDs, or indexed relation objects.\nfunction getRelationIds(value) {\n    const ids = [];\n\n    function collect(item) {\n        if (!item) return;\n\n        if (typeof item === \"string\") {\n            const id = item.includes(\":\")\n                ? item.split(\":\").pop()\n                : item;\n\n            if (id) ids.push(id);\n            return;\n        }\n\n        if (Array.isArray(item)) {\n            item.forEach(collect);\n            return;\n        }\n\n        if (typeof item === \"object\") {\n            if (item.id) {\n                ids.push(String(item.id));\n            } else if (item.pageId) {\n                ids.push(String(item.pageId));\n            } else {\n                Object.values(item).forEach(collect);\n            }\n        }\n    }\n\n    collect(value);\n\n    return [...new Set(ids)];\n}\n\nfunction isWithinWeek(date, week) {\n    return date !== null &&\n        date >= week.week_starting &&\n        date <= week.week_ending;\n}\n\n// ======================================================\n// 3. CLASSIFY THE FOUR DATABASES\n// ======================================================\n\nconst raw = {\n    logs: [],\n    topics: [],\n    blueprint: [],\n    weekPlan: []\n};\n\nfor (const record of records) {\n\n    if (Object.hasOwn(record, \"property_status\")) {\n        raw.topics.push(record);\n    }\n\n    else if (Object.hasOwn(record, \"property_gate_h\")) {\n        raw.blueprint.push(record);\n    }\n\n    else if (\n        Object.hasOwn(record, \"property_parent_item\") ||\n        Object.hasOwn(record, \"property_sub_item\") ||\n        Object.hasOwn(record, \"property_session\")\n    ) {\n        raw.weekPlan.push(record);\n    }\n\n    else if (\n        Object.hasOwn(record, \"property_task_key\") ||\n        Object.hasOwn(record, \"property_task\")\n    ) {\n        raw.logs.push(record);\n    }\n\n    else {\n        throw new Error(\n            \"Unknown Notion record: \" + String(record.name || record.id)\n        );\n    }\n}\n\n// ======================================================\n// 4. NORMALIZE SYLLABUS TRACKER\n// ======================================================\n\nconst topics = raw.topics.map(record => ({\n    id: String(record.id),\n    name: record.name || record.property_topic || \"\",\n\n    section: getText(record.property_section),\n\n    status: getText(record.property_status) || \"To assess\",\n\n    lastReviewed: getDate(record.property_last_reviewed),\n\n    targetDate: getDate(record.property_target_date)\n}));\n\nconst topicIds = new Set(topics.map(topic => topic.id));\n\nif (topics.length === 0) {\n    throw new Error(\"No syllabus topics received.\");\n}\n\nif (topicIds.size !== topics.length) {\n    throw new Error(\"Duplicate syllabus topic IDs detected.\");\n}\n\n// ======================================================\n// 5. NORMALIZE WEEK BLUEPRINT\n// ======================================================\n\nconst blueprint = raw.blueprint.map(record => ({\n    id: String(record.id),\n\n    day: getText(record.property_day) || record.name,\n\n    dayOrder: getNumber(record.property_day_order),\n\n    gateHours: getNumber(record.property_gate_h, 0),\n\n    collegeHours: getNumber(record.property_college_h, 0),\n\n    researchHours: getNumber(record.property_research_h, 0)\n}));\n\nblueprint.sort((a, b) => a.dayOrder - b.dayOrder);\n\nconst expectedDays = [\n    \"Monday\", \"Tuesday\", \"Wednesday\",\n    \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"\n];\n\nif (blueprint.length !== 7) {\n    throw new Error(\n        `Expected 7 blueprint days, received ${blueprint.length}.`\n    );\n}\n\nfor (let i = 0; i < 7; i++) {\n    const day = blueprint[i];\n\n    if (day.day !== expectedDays[i] || day.dayOrder !== i + 1) {\n        throw new Error(\n            `Invalid Week Blueprint record at position ${i + 1}.`\n        );\n    }\n\n    for (const field of [\n        \"gateHours\", \"collegeHours\", \"researchHours\"\n    ]) {\n        if (!Number.isFinite(day[field]) || day[field] < 0) {\n            throw new Error(`Invalid ${field} for ${day.day}.`);\n        }\n    }\n}\n\n// ======================================================\n// 6. NORMALIZE WEEK PLAN RECORDS\n// ======================================================\n\nconst weekPlan = raw.weekPlan.map(record => {\n\n    const parentIds = getRelationIds(\n        record.property_parent_item\n    );\n\n    const childIds = getRelationIds(\n        record.property_sub_item\n    );\n\n    const topicRelationIds = getRelationIds(\n        record.property_topic\n    );\n\n    const score = getNumber(record.property_score_5);\n\n    if (score !== null && (score < 0 || score > 5)) {\n        throw new Error(\n            `Invalid Score /5 on Week Plan record ${record.id}.`\n        );\n    }\n\n    return {\n        id: String(record.id),\n\n        session:\n            getText(record.property_session) ||\n            record.name ||\n            \"\",\n\n        recordType: parentIds.length > 0 ? \"child\" : \"parent\",\n\n        parentIds,\n        childIds,\n        topicIds: topicRelationIds,\n\n        day: getText(record.property_day),\n\n        category: getText(record.property_category),\n\n        priority: getText(record.property_priority),\n\n        hours: getNumber(record.property_hours),\n\n        completed: getBoolean(record.property_completed),\n\n        enteredScore: score,\n\n        effectiveScore: null,\n\n        scoreSource: null,\n\n        plannedWork: getText(record.property_planned_work),\n\n        notes: getText(record.property_notes),\n\n        scheduleKey: getText(record.property_schedule_key),\n\n        scheduledDate: getDate(record.property_scheduled_date),\n\n        completionDate: getDate(record.property_completion_date)\n    };\n});\n\n// ======================================================\n// 7. SEPARATE PARENTS AND CHILDREN\n// ======================================================\n\nconst parents = weekPlan.filter(\n    record => record.recordType === \"parent\"\n);\n\nconst children = weekPlan.filter(\n    record => record.recordType === \"child\"\n);\n\nconst parentById = new Map(\n    parents.map(parent => [parent.id, parent])\n);\n\nconst warnings = [];\n\n// ======================================================\n// 8. ATTACH CHILDREN TO THEIR PARENT SESSIONS\n// ======================================================\n\n// ======================================================\n// 8. ATTACH CHILD-LEVEL ASSESSMENTS TO PARENT SESSIONS\n// ======================================================\n\nconst childAssessments = [];\n\nfor (const child of children) {\n\n    // Every child must belong to exactly one parent.\n    if (child.parentIds.length !== 1) {\n        warnings.push(\n            `Child ${child.session} must have exactly one Parent item relation.`\n        );\n        continue;\n    }\n\n    const parentId = child.parentIds[0];\n    const parent = parentById.get(parentId);\n\n    if (!parent) {\n        warnings.push(\n            `Parent not found for child: ${child.session}`\n        );\n        continue;\n    }\n\n    // Every child must link to exactly one syllabus topic.\n    if (child.topicIds.length !== 1) {\n        warnings.push(\n            `Child ${child.session} must have exactly one Topic relation.`\n        );\n        continue;\n    }\n\n    const topicId = child.topicIds[0];\n\n    if (!topicIds.has(topicId)) {\n        warnings.push(\n            `Syllabus topic not found: ${topicId}`\n        );\n        continue;\n    }\n\n    // Determine Study or Test using the parent session title.\n    let sessionType = null;\n\n    if (/^study\\b/i.test(parent.session)) {\n        sessionType = \"Study\";\n    }\n\n    else if (/^test\\b/i.test(parent.session)) {\n        sessionType = \"Test\";\n    }\n\n    // Research and College records do not contribute to\n    // syllabus topic assessments.\n    if (!sessionType) continue;\n\n    // --------------------------------------------------\n    // CHILD-LEVEL COMPLETION AND SCORE\n    // --------------------------------------------------\n\n    const childCompleted = child.completed === true;\n\n    const childScore = child.enteredScore;\n\n    let effectiveScore = null;\n    let scoreSource = null;\n    let proposedStatus = null;\n\n    if (childCompleted) {\n\n        if (childScore !== null) {\n            effectiveScore = childScore;\n            scoreSource = \"entered_child_score\";\n        }\n\n        else {\n            // Completed child with no entered score.\n            // Preserve the existing default of 3.\n            effectiveScore = 3;\n            scoreSource = \"default_completed_no_score\";\n        }\n\n        // Derive status from this child's own score.\n        if (effectiveScore >= 4 && sessionType === \"Study\") {\n            proposedStatus = \"Practiced\";\n        }\n\n        else if (effectiveScore >= 4 && sessionType === \"Test\") {\n            proposedStatus = \"Confident\";\n        }\n\n        else {\n            proposedStatus = \"Needs revision\";\n        }\n    }\n\n    // Incomplete children receive no assessment result.\n    // Their parent checkbox and score are deliberately ignored.\n\n    const eventDate = child.completionDate || child.scheduledDate;\n\n    if (childCompleted && !child.completionDate) {\n        warnings.push(\n            `Missing child Completion date: ${parent.session} / ${child.session}`\n        );\n    }\n\n    const assessment = {\n\n        childPageId: child.id,\n\n        parentPageId: parent.id,\n\n        session: parent.session,\n\n        sessionType,\n\n        topicId,\n\n        topicName: topics.find(t => t.id === topicId).name,\n\n        // All progress dates come from the child.\n        scheduledDate: child.scheduledDate,\n\n        completionDate: child.completionDate,\n\n        childCompleted,\n\n        childScore,\n\n        effectiveScore,\n\n        scoreSource,\n\n        proposedStatus,\n\n        // Only completed children can update syllabus status.\n        updateStatus: childCompleted,\n\n        // Only an actual child completion date updates Last reviewed.\n        updateLastReviewed:\n            childCompleted && child.completionDate !== null,\n\n        belongsToCompletedWeek: isWithinWeek(\n            eventDate,\n            context.completedWeek\n        )\n    };\n\n    child.effectiveScore = effectiveScore;\n    child.scoreSource = scoreSource;\n\n    childAssessments.push(assessment);\n}\n\n// ======================================================\n// 9. ATTACH CHILDREN TO PARENT RECORDS\n// ======================================================\n\nconst sessions = parents.map(parent => {\n\n    const sessionChildren = children.filter(\n        child => child.parentIds.includes(parent.id)\n    );\n\n    return {\n        ...parent,\n        children: sessionChildren.map(child => {\n\n            const assessment = childAssessments.find(\n                item => item.childPageId === child.id\n            );\n\n            return {\n                ...child,\n                assessment: assessment || null\n            };\n        })\n    };\n});\n\n// ======================================================\n// 10. NORMALIZE LEGACY LOGS\n// ======================================================\n\nconst legacyLogs = raw.logs.map(record => ({\n    id: String(record.id),\n\n    task: getText(record.property_task) || record.name,\n\n    track: getText(record.property_track),\n\n    completed: getBoolean(record.property_completed),\n\n    activity: getText(record.property_activity),\n\n    score: getNumber(record.property_score_1_5),\n\n    topicIds: getRelationIds(record.property_topic),\n\n    taskKey: getText(record.property_task_key),\n\n    plannedHours: getNumber(record.property_planned_hours),\n\n    actualHours: getNumber(record.property_actual_hours),\n\n    scheduledDate: getDate(record.property_date),\n\n    weekStarting: getDate(record.property_week_starting),\n\n    notes: getText(record.property_notes),\n\n    source: \"legacy_logs\",\n    usedForFuturePlanning: false\n}));\n\n// ======================================================\n// 11. FINAL OUTPUT\n// ======================================================\n\nconst summary = {\n    syllabusTopics: topics.length,\n\n    blueprintDays: blueprint.length,\n\n    weekPlanRecords: weekPlan.length,\n\n    parentSessions: parents.length,\n\n    childRecords: children.length,\n\n    validTopicAssessments: childAssessments.length,\n\n    completedChildAssessments: childAssessments.filter(\n        a => a.childCompleted\n    ).length,\n\n    incompleteChildAssessments: childAssessments.filter(\n        a => !a.childCompleted\n    ).length,\n\n    // Parent completion is retained only for information.\n    // It does not affect syllabus progress.\n    uncompletedSessions: parents.filter(\n        parent => !parent.completed\n    ).length,\n\n    legacyLogRecords: legacyLogs.length,\n\n    gateHoursPerWeek: blueprint.reduce(\n        (sum, day) => sum + day.gateHours, 0\n    ),\n\n    researchHoursPerWeek: blueprint.reduce(\n        (sum, day) => sum + day.researchHours, 0\n    ),\n\n    collegeHoursPerWeek: blueprint.reduce(\n        (sum, day) => sum + day.collegeHours, 0\n    )\n};\n\nreturn [{\n    json: {\n        context,\n\n        topics,\n\n        blueprint,\n\n        sessions,\n\n        childAssessments,\n\n        legacyLogs,\n\n        summary,\n\n        warnings\n    }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -272,
+        -672
+      ],
+      "id": "f742128a-b138-433b-819e-679d4882cead",
+      "name": "Normalize Data"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst data = $input.first().json;\n\nconst topics = data.updatedTopics || [];\nconst context = data.context;\n\n// ======================================================\n// CONFIGURATION — CHANGE THESE WHEN NEEDED\n// ======================================================\n\n// Maximum number of topics sent to the LLM.\nconst MAX_TOPICS = 25;\n\n// Add extra points to sections you want to prioritize.\n// Section names must match Notion's Section values.\n// Unlisted sections receive 0 bonus.\n\n\n// ======================================================\n//BBBBBBBBBBBBBBBBBBBBBBB Bonus BBBBBBBBBBBBBBBBBBBBBBBBB\nconst SECTION_BONUS = {\n    \n};\n\n// Base priority by status.\nconst STATUS_POINTS = {\n    \"Needs revision\": 60,\n    \"Test\": 50,\n    \"To assess\": 40\n};\n\n// ======================================================\n// 1. VALIDATE INPUT\n// ======================================================\n\nif (!context || !Array.isArray(topics)) {\n    throw new Error(\"Missing topic data or date context.\");\n}\n\nif (!context.currentDate || !context.planningWeek?.week_starting) {\n    throw new Error(\"Missing current date or planning week.\");\n}\n\nif (!Number.isInteger(MAX_TOPICS) || MAX_TOPICS < 1) {\n    throw new Error(\"MAX_TOPICS must be a positive integer.\");\n}\n\n// Validate date strings.\nfunction parseDate(value, label) {\n    if (!value) return null;\n\n    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {\n        throw new Error(`Invalid ${label}: ${value}`);\n    }\n\n    const timestamp = Date.parse(`${value}T00:00:00Z`);\n\n    if (\n        !Number.isFinite(timestamp) ||\n        new Date(timestamp).toISOString().slice(0, 10) !== value\n    ) {\n        throw new Error(`Invalid calendar date for ${label}: ${value}`);\n    }\n\n    return timestamp;\n}\n\nconst currentDate = parseDate(\n    context.currentDate,\n    \"currentDate\"\n);\n\nconst planningStart = parseDate(\n    context.planningWeek.week_starting,\n    \"planningWeek.week_starting\"\n);\n\n// ======================================================\n// 2. HELPER FUNCTIONS\n// ======================================================\n\nfunction daysBetween(later, earlier) {\n    return Math.floor(\n        (later - earlier) / 86400000\n    );\n}\n\nfunction getSectionBonus(section) {\n    if (!section) return 0;\n\n    const matchingKey = Object.keys(SECTION_BONUS).find(\n        key => key.trim().toLowerCase() ===\n            String(section).trim().toLowerCase()\n    );\n\n    if (!matchingKey) return 0;\n\n    const bonus = Number(SECTION_BONUS[matchingKey]);\n\n    if (!Number.isFinite(bonus) || bonus < 0) {\n        throw new Error(\n            `Invalid section bonus for ${matchingKey}.`\n        );\n    }\n\n    return bonus;\n}\n\n// ======================================================\n// 3. FILTER ELIGIBLE TOPICS AND CALCULATE SCORES\n// ======================================================\n\nconst eligibleTopics = [];\nconst warnings = [...(data.warnings || [])];\n\nconst excludedCounts = {\n    \"Practiced\": 0,\n    \"Confident\": 0,\n    \"Other\": 0\n};\n\nfor (const topic of topics) {\n\n    const status = String(topic.status || \"\").trim();\n\n    // Only these three statuses are eligible.\n    if (!Object.hasOwn(STATUS_POINTS, status)) {\n\n        if (excludedCounts[status] !== undefined) {\n            excludedCounts[status]++;\n        } else {\n            excludedCounts.Other++;\n            warnings.push(\n                `Unrecognized or ineligible status \"${status}\" for ${topic.name}.`\n            );\n        }\n\n        continue;\n    }\n\n    if (!topic.id || !topic.name) {\n        throw new Error(\"An eligible topic has no ID or name.\");\n    }\n\n    // --------------------------------------------------\n    // A. STATUS POINTS\n    // --------------------------------------------------\n\n    const statusPoints = STATUS_POINTS[status];\n\n    // --------------------------------------------------\n    // B. TARGET DATE POINTS\n    // Use planning Monday as the deadline reference.\n    // --------------------------------------------------\n\n    let targetPoints = 0;\n    let targetReason = \"No target-date urgency\";\n\n    const targetTimestamp = parseDate(\n        topic.targetDate,\n        `targetDate for ${topic.name}`\n    );\n\n    if (targetTimestamp !== null) {\n\n        const daysUntilTarget = daysBetween(\n            targetTimestamp,\n            planningStart\n        );\n\n        if (daysUntilTarget < 0) {\n            targetPoints = 30;\n            targetReason =\n                `Target date overdue by ${Math.abs(daysUntilTarget)} days`;\n        }\n\n        else if (daysUntilTarget <= 7) {\n            targetPoints = 25;\n            targetReason = \"Target date within 7 days\";\n        }\n\n        else if (daysUntilTarget <= 14) {\n            targetPoints = 20;\n            targetReason = \"Target date within 14 days\";\n        }\n\n        else if (daysUntilTarget <= 30) {\n            targetPoints = 10;\n            targetReason = \"Target date within 30 days\";\n        }\n    }\n\n    // --------------------------------------------------\n    // C. REVIEW AGE POINTS\n    // Use current execution date.\n    // --------------------------------------------------\n\n    let reviewPoints = 0;\n    let reviewReason = \"No review-age bonus\";\n\n    const lastReviewedTimestamp = parseDate(\n        topic.lastReviewed,\n        `lastReviewed for ${topic.name}`\n    );\n\n    if (lastReviewedTimestamp === null) {\n\n        if (status === \"To assess\") {\n            reviewPoints = 10;\n            reviewReason = \"Never reviewed\";\n        }\n    }\n\n    else {\n\n        const reviewAge = daysBetween(\n            currentDate,\n            lastReviewedTimestamp\n        );\n\n        if (reviewAge < 0) {\n            warnings.push(\n                `Future Last reviewed date for ${topic.name}.`\n            );\n        }\n\n        else if (reviewAge >= 30) {\n            reviewPoints = 15;\n            reviewReason = `Not reviewed for ${reviewAge} days`;\n        }\n\n        else if (reviewAge >= 14) {\n            reviewPoints = 10;\n            reviewReason = `Not reviewed for ${reviewAge} days`;\n        }\n\n        else {\n            reviewPoints = 5;\n            reviewReason = `Reviewed ${reviewAge} days ago`;\n        }\n    }\n\n    // --------------------------------------------------\n    // D. OPTIONAL SECTION BONUS\n    // --------------------------------------------------\n\n    const sectionBonus = getSectionBonus(topic.section);\n\n    // --------------------------------------------------\n    // E. FINAL SELECTION SCORE\n    // --------------------------------------------------\n\n    const totalScore =\n        statusPoints +\n        targetPoints +\n        reviewPoints +\n        sectionBonus;\n\n    const selectionReasons = [\n        `Status: ${status} (+${statusPoints})`,\n        `${targetReason} (+${targetPoints})`,\n        `${reviewReason} (+${reviewPoints})`\n    ];\n\n    if (sectionBonus > 0) {\n        selectionReasons.push(\n            `Section focus: ${topic.section} (+${sectionBonus})`\n        );\n    }\n\n    eligibleTopics.push({\n        id: String(topic.id),\n        name: topic.name,\n        section: topic.section || null,\n        status,\n\n        targetDate: topic.targetDate || null,\n        lastReviewed: topic.lastReviewed || null,\n\n        selectionScore: totalScore,\n\n        scoreBreakdown: {\n            status: statusPoints,\n            targetDate: targetPoints,\n            reviewAge: reviewPoints,\n            sectionBonus\n        },\n\n        selectionReason: selectionReasons.join(\"; \")\n    });\n}\n\n// ======================================================\n// 4. GLOBAL RANKING — NO SECTION RESTRICTIONS\n// ======================================================\n\neligibleTopics.sort((a, b) => {\n\n    // Highest selection score first.\n    if (b.selectionScore !== a.selectionScore) {\n        return b.selectionScore - a.selectionScore;\n    }\n\n    // Earlier target date first.\n    if (a.targetDate && b.targetDate) {\n        if (a.targetDate !== b.targetDate) {\n            return a.targetDate.localeCompare(b.targetDate);\n        }\n    }\n\n    else if (a.targetDate) {\n        return -1;\n    }\n\n    else if (b.targetDate) {\n        return 1;\n    }\n\n    // Older review date first.\n    // Never-reviewed topics come first in a tie.\n    if (a.lastReviewed && b.lastReviewed) {\n        if (a.lastReviewed !== b.lastReviewed) {\n            return a.lastReviewed.localeCompare(b.lastReviewed);\n        }\n    }\n\n    else if (!a.lastReviewed && b.lastReviewed) {\n        return -1;\n    }\n\n    else if (a.lastReviewed && !b.lastReviewed) {\n        return 1;\n    }\n\n    // Final deterministic tie-breaker.\n    return a.id.localeCompare(b.id);\n});\n\n// ======================================================\n// 5. SELECT TOP N\n// ======================================================\n\nconst selectedTopics = eligibleTopics.slice(0, MAX_TOPICS);\n\n// Add ranking positions.\nselectedTopics.forEach((topic, index) => {\n    topic.selectionRank = index + 1;\n});\n\n// ======================================================\n// 6. BUILD DIAGNOSTICS\n// ======================================================\n\nconst selectedBySection = {};\n\nfor (const topic of selectedTopics) {\n\n    const section = topic.section || \"Uncategorized\";\n\n    selectedBySection[section] =\n        (selectedBySection[section] || 0) + 1;\n}\n\nconst summary = {\n    totalSyllabusTopics: topics.length,\n\n    eligibleTopics: eligibleTopics.length,\n\n    selectedTopics: selectedTopics.length,\n\n    excludedPracticed: excludedCounts.Practiced,\n\n    excludedConfident: excludedCounts.Confident,\n\n    excludedOther: excludedCounts.Other,\n\n    availableButNotSelected:\n        Math.max(0, eligibleTopics.length - selectedTopics.length),\n\n    selectedBySection\n};\n\nif (selectedTopics.length === 0) {\n    warnings.push(\n        \"No eligible topics found. Do not execute the LLM planning stage.\"\n    );\n}\n\nif (selectedTopics.length < 20) {\n    warnings.push(\n        `Only ${selectedTopics.length} eligible topics available. All were selected.`\n    );\n}\n\n// ======================================================\n// 7. OUTPUT\n// ======================================================\n\nreturn [{\n    json: {\n        context,\n\n        selectionConfig: {\n            maximumTopics: MAX_TOPICS,\n            sectionBonus: SECTION_BONUS,\n            statusPoints: STATUS_POINTS,\n            sectionRestrictions: false\n        },\n\n        summary,\n\n        selectedTopics,\n\n        rankingPreview: eligibleTopics.slice(0, 10),\n\n        warnings\n    }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        -912
+      ],
+      "id": "253e8998-fd86-4617-8a69-6480d92b2d7f",
+      "name": "Select Topics"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8e5899cc-cf4e-464f-aabb-bd7aaaaa36b4",
+              "name": "runMode",
+              "value": "TEST",
+              "type": "string"
+            },
+            {
+              "id": "de39165f-252d-4b3e-bb68-b61d4a2d3978",
+              "name": "allowSyllabusWrites",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "5c5d6e8a-1917-476e-9edb-2b664153178a",
+              "name": "allowWeekPlanWrites",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -976,
+        -512
+      ],
+      "id": "e3ea95a5-b1ed-4d35-86a4-6593195234de",
+      "name": "Execution Settings"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ca870f8e-0de1-4f8c-aa3c-95249a70ac97",
+              "leftValue": "={{\n  $(\"Execution Settings\").first().json.allowWeekPlanWrites === true\n  && $(\"Prepare Notion Records\").first().json.parentRecords.length > 0\n}}",
+              "rightValue": "True",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2144,
+        -656
+      ],
+      "id": "be6ea386-11ef-4098-b42a-6b4792752fd2",
+      "name": "WeekPlan Write"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst selection = $input.first().json;\n\n// Retrieve the normalized Blueprint from the earlier node.\nconst normalized = $(\"Normalize Data\").first().json;\n\n// --------------------------------------------------\n// 1. READ INPUTS\n// --------------------------------------------------\n\nconst context = selection.context;\nconst planningWeek = context?.planningWeek;\nconst blueprint = normalized.blueprint;\nconst selectedTopics = selection.selectedTopics;\n\n// --------------------------------------------------\n// 2. VALIDATE INPUTS\n// --------------------------------------------------\n\nif (!planningWeek?.week_starting || !planningWeek?.week_ending) {\n    throw new Error(\"Planning week dates are missing.\");\n}\n\nif (!Array.isArray(blueprint) || blueprint.length !== 7) {\n    throw new Error(\"Week Blueprint must contain seven records.\");\n}\n\nif (!Array.isArray(selectedTopics) || selectedTopics.length === 0) {\n    throw new Error(\"No eligible topics selected. Skipping LLM preparation.\");\n}\n\n// Validate planning week.\nfunction parseDate(value, label) {\n    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {\n        throw new Error(`Invalid ${label}: ${value}`);\n    }\n\n    const date = new Date(`${value}T00:00:00.000Z`);\n\n    if (\n        !Number.isFinite(date.getTime()) ||\n        date.toISOString().slice(0, 10) !== value\n    ) {\n        throw new Error(`Invalid calendar date: ${value}`);\n    }\n\n    return date;\n}\n\nconst weekStart = parseDate(\n    planningWeek.week_starting,\n    \"week_starting\"\n);\n\nconst weekEnd = parseDate(\n    planningWeek.week_ending,\n    \"week_ending\"\n);\n\nif (weekStart.getUTCDay() !== 1) {\n    throw new Error(\"Planning week must start on Monday.\");\n}\n\nif ((weekEnd - weekStart) / 86400000 !== 6) {\n    throw new Error(\"Planning week must contain seven days.\");\n}\n\n// --------------------------------------------------\n// 3. PREPARE DAILY GATE SCHEDULE\n// --------------------------------------------------\n\nconst expectedDays = [\n    \"Monday\",\n    \"Tuesday\",\n    \"Wednesday\",\n    \"Thursday\",\n    \"Friday\",\n    \"Saturday\",\n    \"Sunday\"\n];\n\nconst sortedBlueprint = [...blueprint].sort(\n    (a, b) => Number(a.dayOrder) - Number(b.dayOrder)\n);\n\nconst weeklySchedule = sortedBlueprint.map((day, index) => {\n\n    if (\n        day.day !== expectedDays[index] ||\n        Number(day.dayOrder) !== index + 1\n    ) {\n        throw new Error(\n            `Incorrect Blueprint day at position ${index + 1}.`\n        );\n    }\n\n    const gateHours = Number(day.gateHours);\n\n    if (!Number.isFinite(gateHours) || gateHours < 0) {\n        throw new Error(`Invalid GATE hours on ${day.day}.`);\n    }\n\n    const date = new Date(weekStart);\n\n    date.setUTCDate(\n        weekStart.getUTCDate() + index\n    );\n\n    return {\n        day: day.day,\n        dayOrder: index + 1,\n        date: date.toISOString().slice(0, 10),\n        gateHours\n    };\n});\n\n// Calculate total GATE hours.\nconst gateHoursTotal = weeklySchedule.reduce(\n    (sum, day) => sum + day.gateHours,\n    0\n);\n\n// --------------------------------------------------\n// 4. PREPARE SELECTED TOPICS\n// --------------------------------------------------\n\nconst topicIds = new Set();\n\nconst llmTopics = selectedTopics.map(topic => {\n\n    if (!topic.id || !topic.name) {\n        throw new Error(\"Selected topic missing ID or name.\");\n    }\n\n    if (topicIds.has(topic.id)) {\n        throw new Error(`Duplicate selected topic: ${topic.id}`);\n    }\n\n    topicIds.add(topic.id);\n\n    return {\n        id: topic.id,\n        name: topic.name,\n        section: topic.section,\n        status: topic.status,\n        targetDate: topic.targetDate,\n        lastReviewed: topic.lastReviewed,\n\n        selectionScore: topic.selectionScore,\n        selectionReason: topic.selectionReason,\n        selectionRank: topic.selectionRank\n    };\n});\n\n// --------------------------------------------------\n// 5. BUILD FINAL AGENT PAYLOAD\n// --------------------------------------------------\n\nconst agentPayload = {\n\n    planningWeek: {\n        week_starting: planningWeek.week_starting,\n        week_ending: planningWeek.week_ending\n    },\n\n    weeklySchedule,\n\n    gateHoursTotal,\n\n    candidateTopics: llmTopics\n};\n\n// --------------------------------------------------\n// 6. OUTPUT\n// --------------------------------------------------\n\nreturn [{\n    json: {\n        agentPayload,\n\n        diagnostics: {\n            selectedTopics: llmTopics.length,\n            scheduledDays: weeklySchedule.length,\n            gateHoursTotal,\n\n            selectedBySection: selection.summary.selectedBySection,\n\n            valid: true\n        }\n    }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        -768
+      ],
+      "id": "aaa1a0f8-d5ae-4cb9-af35-73e8cc481db1",
+      "name": "Prepare LLM Input"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "maxTokensToSample": 4096,
+          "temperature": 0.5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        -416
+      ],
+      "id": "d5854b23-17af-4e1c-aa2c-bc58f1041d13",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "aRGVt2zSJ83Exajl",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json.agentPayload) }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an adaptive GATE DA weekly study planner.\n\nGenerate a realistic weekly study plan using `planningWeek`, `weeklySchedule`, `gateHoursTotal`, and `candidateTopics`.\n\n## 1. Select topics based on available capacity\n\nThe supplied candidateTopics are ranked candidates, not mandatory topics.\n\nYou must independently decide which topics can realistically be covered within the available weekly hours.\n\nConsider:\n- Topic complexity and scope.\n- Conceptual relationships between topics.\n- Selection score and priority.\n- Status and target date.\n- Available study and assessment time.\n\nGroup several small, related topics into one session. Give larger or more complex topics dedicated sessions when appropriate.\n\nYou may select any number of candidates, from one up to all supplied candidates. There is no minimum topic count.\n\nPrioritize higher-ranked candidates generally, but do not force additional topics into the schedule merely to reach 25.\n\nTopics not selected must be completely excluded from the generated tasks.\n\n## 2. Weekday Study sessions\n\nMonday through Friday must contain `Study` sessions.\n\n- Every planned topic must appear in at least one weekday Study session.\n- Group related topics sensibly.\n- Give each session specific, actionable study instructions.\n- Avoid excessively broad sessions containing unrelated topics.\n- Multiple sessions per day are allowed.\n\n## 3. Weekend Test sessions\n\nSaturday and Sunday must contain `Test` sessions.\n\n- Every planned topic must appear in at least one weekend Test session.\n- Both days must contain at least one Test session.\n- Sunday must include a cumulative examination covering all planned topics.\n- Do not include deferred topics in weekend assessments.\n\nThe set of distinct topic IDs in weekday Study sessions must exactly match the set of distinct topic IDs in weekend Test sessions.\n\n## 4. Scheduling and hours\n\nUse the supplied weeklySchedule as the sole source of dates and daily GATE DA budgets.\n\n- Use every day's exact supplied date.\n- Match each day's total session hours exactly to its gateHours.\n- Match total task hours exactly to gateHoursTotal.\n- Never transfer hours between days.\n- Never schedule outside planningWeek.\n- Multiple sessions per day are allowed.\n- Session duration is the total time for the entire session, not the time per topic.\n\n## 5. Restrictions\n\n- Use only actual topic IDs from candidateTopics.\n- Generate GATE DA tasks only.\n- Every session title must start with `Study –` or `Test –`.\n- Do not create Research or College Study tasks.\n- Do not generate Notion page IDs, task keys, priorities, completion fields or scores.\n- Do not modify candidate topic information.\n\n## 6. Final verification\n\nBefore returning, verify:\n1. Every planned topic appears in weekday Study sessions.\n2. Every planned topic appears in weekend Test sessions.\n3. Study and Test topic ID sets match exactly.\n4. Both Saturday and Sunday contain Test sessions.\n5. All topic IDs exist in candidateTopics.\n6. Every daily hour allocation is exact.\n7. Weekly hours equal gateHoursTotal.\n8. All task dates fall within planningWeek.\n\nDo not require all candidate topics to be selected.\n\n## 7. Output format\n\nReturn exactly one valid JSON object matching the connected Structured Output Parser.\n\nRequired top-level fields:\n- `week_starting`\n- `week_ending`\n- `gate_hours_total`\n- `planning_notes` (array of strings)\n- `tasks`\n- `warnings` (array of strings)\n\nEach task must contain exactly:\n- `session`\n- `date`\n- `hours`\n- `planned_work`\n- `topic_ids`\n\nNo Markdown, explanations or text outside JSON."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1376,
+        -592
+      ],
+      "id": "bf99b3a9-0072-49e0-ad99-253449cbd5c6",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst input = $input.first().json;\n\n// ======================================================\n// 1. PARSE LLM OUTPUT\n// ======================================================\n\nlet raw = input.text ?? input.output ?? input.response ?? input;\n\nlet plan;\n\nif (typeof raw === \"string\") {\n    try {\n        plan = JSON.parse(\n            raw.trim()\n                .replace(/^```(?:json)?\\s*/i, \"\")\n                .replace(/\\s*```$/, \"\")\n        );\n    } catch (error) {\n        throw new Error(\"Invalid LLM JSON: \" + error.message);\n    }\n} else {\n    plan = raw;\n}\n\n// ======================================================\n// 2. GET ORIGINAL INPUT DATA\n// ======================================================\n\nconst prepared = $(\"Prepare LLM Input\").first().json.agentPayload;\n\nconst candidates = prepared.candidateTopics;\nconst schedule = prepared.weeklySchedule;\nconst planningWeek = prepared.planningWeek;\n\nif (!Array.isArray(candidates) || !Array.isArray(schedule)) {\n    throw new Error(\"Original candidate topics or schedule missing.\");\n}\n\n// ======================================================\n// 3. VALIDATION HELPERS\n// ======================================================\n\nconst errors = [];\n\nfunction check(condition, message) {\n    if (!condition) errors.push(message);\n}\n\nfunction validDate(value) {\n    if (\n        typeof value !== \"string\" ||\n        !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)\n    ) return false;\n\n    const date = new Date(`${value}T00:00:00.000Z`);\n\n    return Number.isFinite(date.getTime()) &&\n        date.toISOString().slice(0, 10) === value;\n}\n\nfunction sameSet(a, b) {\n    if (a.size !== b.size) return false;\n\n    return [...a].every(id => b.has(id));\n}\n\nconst tolerance = 0.001;\n\n// ======================================================\n// 4. VALIDATE TOP-LEVEL STRUCTURE\n// ======================================================\n\ncheck(\n    plan && typeof plan === \"object\" && !Array.isArray(plan),\n    \"Output must be a JSON object.\"\n);\n\nif (!plan || typeof plan !== \"object\" || Array.isArray(plan)) {\n    return [{\n        json: {\n            valid: false,\n            errors,\n            plan: null\n        }\n    }];\n}\n\ncheck(\n    plan.week_starting === planningWeek.week_starting,\n    \"Incorrect week_starting.\"\n);\n\ncheck(\n    plan.week_ending === planningWeek.week_ending,\n    \"Incorrect week_ending.\"\n);\n\ncheck(\n    Array.isArray(plan.tasks),\n    \"Missing tasks array.\"\n);\n\ncheck(\n    Array.isArray(plan.planning_notes),\n    \"planning_notes must be an array.\"\n);\n\ncheck(\n    Array.isArray(plan.warnings),\n    \"warnings must be an array.\"\n);\n\nconst modelWarnings = Array.isArray(plan.warnings)\n    ? plan.warnings\n    : [];\n\nif (modelWarnings.length > 0) {\n    errors.push(\n        \"LLM reported unresolved warnings: \" +\n        modelWarnings.join(\"; \")\n    );\n}\n\nif (!Array.isArray(plan.tasks)) {\n    return [{\n        json: {\n            valid: false,\n            errors,\n            plan\n        }\n    }];\n}\n\n// ======================================================\n// 5. VALIDATE ORIGINAL CANDIDATE TOPICS\n// ======================================================\n\nconst candidateIds = candidates.map(t => String(t.id));\n\nconst candidateSet = new Set(candidateIds);\n\ncheck(\n    candidateIds.length === candidateSet.size,\n    \"Duplicate IDs in original candidate list.\"\n);\n\n// ======================================================\n// 6. BUILD DAILY SCHEDULE MAP\n// ======================================================\n\nconst scheduleByDate = new Map();\n\nfor (const day of schedule) {\n\n    if (!validDate(day.date)) {\n        errors.push(`Invalid Blueprint date: ${day.date}`);\n        continue;\n    }\n\n    if (scheduleByDate.has(day.date)) {\n        errors.push(`Duplicate Blueprint date: ${day.date}`);\n        continue;\n    }\n\n    const hours = Number(day.gateHours);\n\n    if (!Number.isFinite(hours) || hours < 0) {\n        errors.push(`Invalid GATE hours for ${day.day}.`);\n        continue;\n    }\n\n    scheduleByDate.set(day.date, {\n        day: day.day,\n        hours\n    });\n}\n\ncheck(\n    scheduleByDate.size === 7,\n    \"Blueprint must contain seven unique dates.\"\n);\n\n// ======================================================\n// 7. VALIDATE EACH TASK\n// ======================================================\n\nconst studyTopicIds = new Set();\nconst testTopicIds = new Set();\n\nconst dailyHours = {};\n\nlet calculatedWeeklyHours = 0;\n\nfor (const task of plan.tasks) {\n\n    const session = String(task.session || \"\").trim();\n\n    const date = task.date;\n    const hours = Number(task.hours);\n\n    if (!session) {\n        errors.push(\"Task has no session title.\");\n        continue;\n    }\n\n    const isStudy = /^Study\\s*[–—-]/i.test(session);\n    const isTest = /^Test\\s*[–—-]/i.test(session);\n\n    if (!isStudy && !isTest) {\n        errors.push(`Invalid session prefix: ${session}`);\n        continue;\n    }\n\n    if (!validDate(date)) {\n        errors.push(`Invalid task date: ${date}`);\n        continue;\n    }\n\n    if (!scheduleByDate.has(date)) {\n        errors.push(`Task outside weekly schedule: ${session}`);\n        continue;\n    }\n\n    const scheduledDay = scheduleByDate.get(date).day;\n\n    // Weekday sessions must be Study.\n    if (\n        [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\"]\n            .includes(scheduledDay) && !isStudy\n    ) {\n        errors.push(`${scheduledDay} must contain Study sessions only.`);\n    }\n\n    // Weekend sessions must be Test.\n    if (\n        [\"Saturday\", \"Sunday\"].includes(scheduledDay) && !isTest\n    ) {\n        errors.push(`${scheduledDay} must contain Test sessions only.`);\n    }\n\n    if (!Number.isFinite(hours) || hours <= 0) {\n        errors.push(`Invalid hours for ${session}`);\n        continue;\n    }\n\n    if (\n        typeof task.planned_work !== \"string\" ||\n        !task.planned_work.trim()\n    ) {\n        errors.push(`Missing planned_work: ${session}`);\n    }\n\n    if (!Array.isArray(task.topic_ids) || task.topic_ids.length === 0) {\n        errors.push(`Missing topic_ids: ${session}`);\n        continue;\n    }\n\n    const idsInTask = task.topic_ids.map(String);\n\n    if (new Set(idsInTask).size !== idsInTask.length) {\n        errors.push(`Duplicate topic ID inside ${session}`);\n    }\n\n    for (const id of idsInTask) {\n\n        if (!candidateSet.has(id)) {\n            errors.push(\n                `Unknown topic ID ${id} in ${session}`\n            );\n            continue;\n        }\n\n        if (isStudy) studyTopicIds.add(id);\n        if (isTest) testTopicIds.add(id);\n    }\n\n    dailyHours[date] = (dailyHours[date] || 0) + hours;\n\n    calculatedWeeklyHours += hours;\n}\n\n// ======================================================\n// 8. VALIDATE DAILY HOURS\n// ======================================================\n\nfor (const [date, day] of scheduleByDate) {\n\n    const actual = dailyHours[date] || 0;\n\n    if (Math.abs(actual - day.hours) > tolerance) {\n        errors.push(\n            `${day.day}: generated ${actual}h, expected ${day.hours}h.`\n        );\n    }\n}\n\n// ======================================================\n// 9. VALIDATE WEEKLY HOURS\n// ======================================================\n\nconst expectedWeeklyHours = Number(prepared.gateHoursTotal);\n\ncheck(\n    Math.abs(\n        calculatedWeeklyHours - expectedWeeklyHours\n    ) <= tolerance,\n    `Weekly hours mismatch: generated ${calculatedWeeklyHours}, expected ${expectedWeeklyHours}.`\n);\n\ncheck(\n    Math.abs(\n        Number(plan.gate_hours_total) - expectedWeeklyHours\n    ) <= tolerance,\n    \"LLM gate_hours_total does not match Blueprint.\"\n);\n\n// ======================================================\n// 10. VALIDATE WEEKEND TEST SESSIONS\n// ======================================================\n\nfor (const dayName of [\"Saturday\", \"Sunday\"]) {\n\n    const day = schedule.find(d => d.day === dayName);\n\n    if (!day || day.gateHours <= 0) continue;\n\n    const testCount = plan.tasks.filter(task =>\n        task.date === day.date &&\n        /^Test\\s*[–—-]/i.test(String(task.session || \"\"))\n    ).length;\n\n    if (testCount === 0) {\n        errors.push(\n            `${dayName} must contain at least one Test session.`\n        );\n    }\n}\n\n// ======================================================\n// 11. VALIDATE TOPIC COVERAGE\n// ======================================================\n\n// Study and Test topic sets must match.\ncheck(\n    sameSet(studyTopicIds, testTopicIds),\n    \"Study and Test topic coverage do not match.\"\n);\n\n// At least one topic must be selected.\ncheck(\n    studyTopicIds.size > 0,\n    \"No topics selected for the weekly plan.\"\n);\n\n// Every planned topic must be an original candidate.\nconst selectedIds = new Set(studyTopicIds);\n\n// Deferred candidates are those never selected.\nconst deferredIds = candidates\n    .filter(t => !selectedIds.has(String(t.id)))\n    .map(t => String(t.id));\n\n// ======================================================\n// 12. BUILD SUMMARY\n// ======================================================\n\nconst summary = {\n    candidateTopics: candidates.length,\n\n    plannedTopics: selectedIds.size,\n\n    testedTopics: testTopicIds.size,\n\n    deferredTopics: deferredIds.length,\n\n    studyTopicCoverage: selectedIds.size,\n\n    testTopicCoverage: testTopicIds.size,\n\n    dailyHours: Object.fromEntries(\n        [...scheduleByDate.entries()].map(([date, day]) => [\n            day.day,\n            {\n                expected: day.hours,\n                actual: dailyHours[date] || 0\n            }\n        ])\n    ),\n\n    weeklyHours: calculatedWeeklyHours,\n\n    expectedWeeklyHours\n};\n\n// ======================================================\n// 13. FINAL OUTPUT\n// ======================================================\n\nreturn [{\n    json: {\n        valid: errors.length === 0,\n\n        errors,\n\n        summary,\n\n        selectedTopicIds: [...selectedIds],\n\n        deferredTopicIds: deferredIds,\n\n        plan,\n\n        warnings: modelWarnings\n    }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        -432
+      ],
+      "id": "f039187d-cd56-4d5d-aaf7-b60ce09145eb",
+      "name": "Validate GATE Plan"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst validation = $input.first().json;\n\nif (validation.valid !== true) {\n    throw new Error(\"Cannot generate generic tasks: GATE plan is invalid.\");\n}\n\n// Get original Blueprint and date context.\nconst normalized = $(\"Normalize Data\").first().json;\n\nconst blueprint = normalized.blueprint;\nconst planningWeek = normalized.context.planningWeek;\n\nconst start = new Date(\n    `${planningWeek.week_starting}T00:00:00.000Z`\n);\n\n// --------------------------------------------------\n// 1. CONFIGURATION\n// --------------------------------------------------\n\nconst TRACKS = [\n    {\n        name: \"Research\",\n        hoursField: \"researchHours\",\n        category: \"Research\",\n        work: \"Reserved time for research.\"\n    },\n    {\n        name: \"College Study\",\n        hoursField: \"collegeHours\",\n        category: \"College Study\",\n        work: \"Reserved time for college coursework.\"\n    }\n];\n\n// --------------------------------------------------\n// 2. VALIDATE BLUEPRINT\n// --------------------------------------------------\n\nif (!Array.isArray(blueprint) || blueprint.length !== 7) {\n    throw new Error(\"Expected seven Week Blueprint records.\");\n}\n\nconst days = [\n    \"Monday\", \"Tuesday\", \"Wednesday\",\n    \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"\n];\n\nconst sortedBlueprint = [...blueprint].sort(\n    (a, b) => Number(a.dayOrder) - Number(b.dayOrder)\n);\n\nconst tasks = [];\n\nconst totals = {\n    Research: 0,\n    \"College Study\": 0\n};\n\n// --------------------------------------------------\n// 3. GENERATE GENERIC ENTRIES\n// --------------------------------------------------\n\nfor (let i = 0; i < 7; i++) {\n\n    const day = sortedBlueprint[i];\n\n    if (\n        day.day !== days[i] ||\n        Number(day.dayOrder) !== i + 1\n    ) {\n        throw new Error(\n            `Invalid Blueprint ordering for ${days[i]}.`\n        );\n    }\n\n    const date = new Date(start);\n    date.setUTCDate(start.getUTCDate() + i);\n\n    const taskDate = date.toISOString().slice(0, 10);\n\n    for (const track of TRACKS) {\n\n        const hours = Number(day[track.hoursField] ?? 0);\n\n        if (!Number.isFinite(hours) || hours < 0) {\n            throw new Error(\n                `Invalid ${track.name} hours on ${day.day}.`\n            );\n        }\n\n        // Don't create zero-hour tasks.\n        if (hours === 0) continue;\n\n        tasks.push({\n            session: track.name,\n            date: taskDate,\n            hours,\n            planned_work: track.work,\n            topic_ids: [],\n            category: track.category,\n            track: track.name\n        });\n\n        totals[track.name] += hours;\n    }\n}\n\n// --------------------------------------------------\n// 4. VERIFY WEEKLY TOTALS\n// --------------------------------------------------\n\nconst expectedTotals = {\n    Research: blueprint.reduce(\n        (sum, day) => sum + Number(day.researchHours), 0\n    ),\n\n    \"College Study\": blueprint.reduce(\n        (sum, day) => sum + Number(day.collegeHours), 0\n    )\n};\n\nfor (const track of Object.keys(totals)) {\n\n    if (Math.abs(totals[track] - expectedTotals[track]) > 0.001) {\n        throw new Error(\n            `${track} weekly allocation mismatch.`\n        );\n    }\n}\n\n// --------------------------------------------------\n// 5. OUTPUT\n// --------------------------------------------------\n\nreturn [{\n    json: {\n        valid: true,\n        tasks,\n        summary: {\n            researchHours: totals.Research,\n            collegeHours: totals[\"College Study\"],\n            genericTaskCount: tasks.length,\n            expectedGenericHours:\n                totals.Research + totals[\"College Study\"]\n        }\n    }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1856,
+        -592
+      ],
+      "id": "7ed5e915-b689-4fc4-a380-09b3d3abb979",
+      "name": "Generate Generic Tasks"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1888,
+        -432
+      ],
+      "id": "96a71b34-4d69-404d-9561-47b5837d04a7",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst inputs = $input.all().map(item => item.json);\n\nconst gateResult = inputs.find(\n  item => item.valid === true &&\n          item.plan &&\n          Array.isArray(item.plan.tasks)\n);\n\nconst genericResult = inputs.find(\n  item => item.valid === true &&\n          Array.isArray(item.tasks) &&\n          item.summary?.genericTaskCount !== undefined\n);\n\nif (!gateResult) {\n  throw new Error(\"Validated GATE plan was not found.\");\n}\n\nif (!genericResult) {\n  throw new Error(\"Generic task output was not found.\");\n}\n\n// Add the Notion category and internal track to GATE tasks.\nconst gateTasks = gateResult.plan.tasks.map(task => ({\n  ...task,\n  category: \"GATE\",\n  track: \"GATE DA\",\n  topic_ids: task.topic_ids || []\n}));\n\n// Keep generic tasks as generated.\nconst genericTasks = genericResult.tasks.map(task => ({\n  ...task,\n  topic_ids: task.topic_ids || []\n}));\n\nconst tasks = [...gateTasks, ...genericTasks];\n\n// Sort chronologically.\ntasks.sort((a, b) =>\n  a.date.localeCompare(b.date) ||\n  a.session.localeCompare(b.session)\n);\n\nconst sumHours = list =>\n  list.reduce((sum, task) => sum + Number(task.hours || 0), 0);\n\nconst gateHours = sumHours(gateTasks);\nconst researchHours = sumHours(\n  genericTasks.filter(task => task.category === \"Research\")\n);\nconst collegeHours = sumHours(\n  genericTasks.filter(task => task.category === \"College Study\")\n);\n\nconst totalHours = sumHours(tasks);\n\nif (gateHours !== Number(gateResult.plan.gate_hours_total)) {\n  throw new Error(\"Combined GATE hours do not match the validated plan.\");\n}\n\nif (researchHours !== Number(genericResult.summary.researchHours)) {\n  throw new Error(\"Research hours do not match the weekly allocation.\");\n}\n\nif (collegeHours !== Number(genericResult.summary.collegeHours)) {\n  throw new Error(\"College hours do not match the weekly allocation.\");\n}\n\nreturn [{\n  json: {\n    valid: true,\n\n    planningWeek: {\n      week_starting: gateResult.plan.week_starting,\n      week_ending: gateResult.plan.week_ending\n    },\n\n    tasks,\n\n    summary: {\n      gateTaskCount: gateTasks.length,\n      researchTaskCount: genericTasks.filter(\n        task => task.category === \"Research\"\n      ).length,\n      collegeTaskCount: genericTasks.filter(\n        task => task.category === \"College Study\"\n      ).length,\n      parentTaskCount: tasks.length,\n\n      gateHours,\n      researchHours,\n      collegeHours,\n      totalHours\n    },\n\n    selectedTopicIds: gateResult.selectedTopicIds,\n    deferredTopicIds: gateResult.deferredTopicIds,\n\n    warnings: [\n      ...(gateResult.warnings || []),\n      ...(genericResult.warnings || [])\n    ]\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1984,
+        -272
+      ],
+      "id": "edb4af30-7141-461e-8ca3-18c343f1b738",
+      "name": "Combine Weekly Tasks"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst combined = $input.first().json;\n\n\n\nif (combined.valid !== true) {\n  throw new Error(\"Combined weekly plan is not valid.\");\n}\n\nconst selected = $(\"Select Topics\").first().json;\nconst selectedTopics = selected.selectedTopics || [];\n\nconst topicMap = new Map(\n  selectedTopics.map(topic => [topic.id, topic])\n);\n\nconst parentRecords = [];\nconst childRecords = [];\n\nfunction getPriority(topic) {\n  const score = Number(topic.selectionScore || 0);\n\n  if (score >= 80) return \"High\";\n  if (score >= 60) return \"Medium\";\n  return \"Low\";\n}\n\nfunction getParentPriority(topics) {\n  if (topics.some(topic => getPriority(topic) === \"High\")) {\n    return \"High\";\n  }\n\n  if (topics.some(topic => getPriority(topic) === \"Medium\")) {\n    return \"Medium\";\n  }\n\n  return topics.length > 0 ? \"Low\" : \"Medium\";\n}\n\nfor (const task of combined.tasks) {\n  const date = task.date;\n  const category = task.category;\n\n  // Resolve topic IDs against the selected candidates.\n  const taskTopics = (task.topic_ids || []).map(id => {\n    const topic = topicMap.get(id);\n\n    if (!topic) {\n      throw new Error(\n        `Topic ID ${id} was not found in selected candidates.`\n      );\n    }\n\n    return topic;\n  });\n\n  const day = new Intl.DateTimeFormat(\"en-US\", {\n    weekday: \"long\",\n    timeZone: \"Asia/Kolkata\"\n  }).format(new Date(`${date}T12:00:00+05:30`));\n  \n  \n\n  // Stable parent key for deduplication.\n  const parentKey = [\n    combined.planningWeek.week_starting,\n    date,\n    category,\n    task.session,\n    [...(task.topic_ids || [])].sort().join(\",\")\n  ].join(\"|\");\n\n  const parentPriority = getParentPriority(taskTopics);\n\n  const parent = {\n    session: task.session,\n    scheduledDate: date,\n    hours: Number(task.hours),\n    plannedWork: task.planned_work,\n    category,\n    priority: parentPriority,\n    scheduleKey: parentKey,\n    track: task.track,\n    topicIds: task.topic_ids || [],\n    notes: \"\",\n    day\n  };\n\n  parentRecords.push(parent);\n\n  // Generic Research / College sessions have no topic children.\n  // GATE sessions receive one child per assigned topic.\n  for (const topic of taskTopics) {\n    childRecords.push({\n      session: `Assess – ${topic.name}`,\n      scheduledDate: date,\n      plannedWork: `Assessment for ${topic.name}.`,\n      category,\n      priority: getPriority(topic),\n\n      // Used to connect this child to its parent later.\n      parentScheduleKey: parentKey,\n\n      // Used to connect it to the Syllabus Tracker page.\n      topicId: topic.id,\n      topicName: topic.name,\n\n      // Unique child key for deduplication.\n      scheduleKey: `${parentKey}|TOPIC|${topic.id}`,\n\n      notes: \"\"\n    });\n  }\n}\n\n// Basic structural checks.\nconst parentKeys = new Set();\n\nfor (const parent of parentRecords) {\n  if (parentKeys.has(parent.scheduleKey)) {\n    throw new Error(`Duplicate parent key: ${parent.scheduleKey}`);\n  }\n  parentKeys.add(parent.scheduleKey);\n}\n\nfor (const child of childRecords) {\n  if (!parentKeys.has(child.parentScheduleKey)) {\n    throw new Error(\n      `Missing parent for child ${child.topicName}`\n    );\n  }\n}\n\nconst totalParentHours = parentRecords.reduce(\n  (sum, record) => sum + record.hours, 0\n);\n\nreturn [{\n  json: {\n    valid: true,\n    planningWeek: combined.planningWeek,\n    parentRecords,\n    childRecords,\n\n    summary: {\n      parentCount: parentRecords.length,\n      childCount: childRecords.length,\n      gateParents: parentRecords.filter(\n        record => record.category === \"GATE\"\n      ).length,\n      researchParents: parentRecords.filter(\n        record => record.category === \"Research\"\n      ).length,\n      collegeParents: parentRecords.filter(\n        record => record.category === \"College Study\"\n      ).length,\n      totalParentHours,\n      expectedParentHours: combined.summary.totalHours\n    }\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        -112
+      ],
+      "id": "a0ef2312-60f8-469b-a265-42ce78f46a02",
+      "name": "Prepare Notion Records"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "21ca57c4-c62a-4235-8bc3-5416be25bf7c",
+          "mode": "list",
+          "cachedResultName": "Week Plan",
+          "cachedResultUrl": "https://app.notion.com/p/b5b94c5fa07649b5b43c5a3b0163a00a"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        -592,
+        -448
+      ],
+      "id": "c81617fc-8771-46b0-babb-5476cbf907cc",
+      "name": "Read Week Plan",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "86d5278b-42f7-49ee-b0ca-2efc8b6a07ec",
+          "mode": "list",
+          "cachedResultName": "GATE DA Syllabus Tracker",
+          "cachedResultUrl": "https://app.notion.com/p/91734707ef174f3f95cecc07d4099430"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        -592,
+        -768
+      ],
+      "id": "c5464494-134a-474b-ac69-e95751e14bde",
+      "name": "Read GATE SYLLABUS",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $(\"Prepare Notion Records\").first().json;\n\nreturn data.parentRecords.map(parent => ({\n  json: parent\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        -1200
+      ],
+      "id": "456724ff-9062-4a1e-b2f9-c37357f2793c",
+      "name": "Prepare Parent Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "56f0e7de-30d9-41d5-9a3b-136c246ba599",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1696,
+        -592
+      ],
+      "id": "5607ce44-b0dd-4fd9-a171-30bc98d68d8f",
+      "name": "valid?"
+    },
+    {
+      "parameters": {
+        "jsCode": "const createdPages = $input.all().map(item => item.json);\n\nconst originalParents = $(\"Prepare Parent Items\")\n  .all()\n  .map(item => item.json);\n\nif (createdPages.length !== originalParents.length) {\n  throw new Error(\n    `Parent count mismatch: expected ${originalParents.length}, created ${createdPages.length}`\n  );\n}\n\nconst parentIdByScheduleKey = {};\n\nfor (let i = 0; i < createdPages.length; i++) {\n  const pageId = createdPages[i].id;\n  const scheduleKey = originalParents[i].scheduleKey;\n\n  if (!pageId || !scheduleKey) {\n    throw new Error(`Missing parent page ID or Schedule Key at index ${i}`);\n  }\n\n  if (parentIdByScheduleKey[scheduleKey]) {\n    throw new Error(`Duplicate parent Schedule Key: ${scheduleKey}`);\n  }\n\n  parentIdByScheduleKey[scheduleKey] = pageId;\n}\n\nconst childRecords = $(\"Prepare Notion Records\").first().json.childRecords;\n\nreturn [{\n  json: {\n    parentIdByScheduleKey,\n    newChildren: childRecords,\n    summary: {\n      createdParents: createdPages.length,\n      expectedChildren: childRecords.length\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2272,
+        -928
+      ],
+      "id": "1cd7d534-32ca-4dc5-9742-8a84847e7c6a",
+      "name": "Build Parent ID Map"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\nconst parentMap = data.parentIdByScheduleKey;\n\nreturn data.newChildren.map(child => {\n  const parentPageId = parentMap[child.parentScheduleKey];\n\n  if (!parentPageId) {\n    throw new Error(\n      `Parent not found for child: ${child.session}`\n    );\n  }\n\n  if (!child.topicId) {\n    throw new Error(\n      `Missing Topic ID for child: ${child.session}`\n    );\n  }\n\n  return {\n    json: {\n      ...child,\n      parentPageId\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2368,
+        -784
+      ],
+      "id": "5cfd436b-5212-4032-bec3-c718050be029",
+      "name": "Prepare Child Items"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "21ca57c4-c62a-4235-8bc3-5416be25bf7c",
+          "mode": "list",
+          "cachedResultName": "Week Plan",
+          "cachedResultUrl": "https://app.notion.com/p/b5b94c5fa07649b5b43c5a3b0163a00a"
+        },
+        "title": "={{ $json.session }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "hours|number",
+              "numberValue": "={{ $json.hours }}"
+            },
+            {
+              "key": "Planned work|rich_text",
+              "textContent": "={{ $json.plannedWork }}"
+            },
+            {
+              "key": "Category|select",
+              "selectValue": "={{ $json.category }}"
+            },
+            {
+              "key": "Priority|select",
+              "selectValue": "={{ $json.priority }}"
+            },
+            {
+              "key": "Scheduled Date|date",
+              "range": "={{ $json.scheduledDate }}",
+              "timezone": "Asia/Kolkata"
+            },
+            {
+              "key": "Schedule Key|rich_text",
+              "textContent": "={{ $json.scheduleKey }}"
+            },
+            {
+              "key": "Notes|rich_text",
+              "textContent": "={{ $json.notes }}"
+            },
+            {
+              "key": "Day|select",
+              "selectValue": "={{ $json.day }}"
+            },
+            {
+              "key": "Scheduled Date|date",
+              "date": "={{ $json.scheduledDate }}",
+              "timezone": "Asia/Kolkata"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        2176,
+        -1072
+      ],
+      "id": "ba6868cd-9fbb-4b7c-9ed4-3de3f1a69403",
+      "name": "Create a Parent",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "21ca57c4-c62a-4235-8bc3-5416be25bf7c",
+          "mode": "list",
+          "cachedResultName": "Week Plan",
+          "cachedResultUrl": "https://app.notion.com/p/b5b94c5fa07649b5b43c5a3b0163a00a"
+        },
+        "title": "=\t{{ $json.session }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Planned work|rich_text",
+              "textContent": "={{ $json.plannedWork }}"
+            },
+            {
+              "key": "Category|select",
+              "selectValue": "={{ $json.category }}"
+            },
+            {
+              "key": "Priority|select",
+              "selectValue": "={{ $json.priority }}"
+            },
+            {
+              "key": "Scheduled Date|date",
+              "date": "={{ $json.scheduledDate }}"
+            },
+            {
+              "key": "Schedule Key|rich_text",
+              "textContent": "={{ $json.scheduleKey }}"
+            },
+            {
+              "key": "Notes|rich_text",
+              "textContent": "={{ $json.notes }}"
+            },
+            {
+              "key": "Parent item|relation",
+              "relationValue": [
+                "={{ $json.parentPageId }}"
+              ]
+            },
+            {
+              "key": "Topic|relation",
+              "relationValue": [
+                "={{ $json.topicId }}"
+              ]
+            }
+          ]
+        },
+        "blockUi": {
+          "blockValues": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        2464,
+        -640
+      ],
+      "id": "d37c90b2-15ac-451d-a9ac-72e365ebec15",
+      "name": "Create Child",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "21ca57c4-c62a-4235-8bc3-5416be25bf7c",
+          "mode": "list",
+          "cachedResultName": "Week Plan",
+          "cachedResultUrl": "https://app.notion.com/p/b5b94c5fa07649b5b43c5a3b0163a00a"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        2560,
+        -464
+      ],
+      "id": "020a7c62-53e6-40a1-9e6d-85b5f38f5c4b",
+      "name": "Verify Week Plan",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst records = $input.all().map(item => item.json);\n\nconst prepared = $(\"Prepare Notion Records\").first().json;\n\nfunction extractKey(value) {\n  if (typeof value === \"string\") return value;\n\n  if (Array.isArray(value)) {\n    return value.map(extractKey).join(\"\");\n  }\n\n  if (value && typeof value === \"object\") {\n    if (value.plain_text) return value.plain_text;\n    if (value.text?.content) return value.text.content;\n    if (value.rich_text) return extractKey(value.rich_text);\n    if (value.title) return extractKey(value.title);\n  }\n\n  return \"\";\n}\n\nconst actualKeys = new Set();\n\nfor (const record of records) {\n  const key = extractKey(\n    record.property_schedule_key ??\n    record[\"Schedule Key\"]\n  );\n\n  if (key) actualKeys.add(key);\n}\n\nconst expectedParents = prepared.parentRecords;\nconst expectedChildren = prepared.childRecords;\n\nconst missingParents = expectedParents\n  .filter(record => !actualKeys.has(record.scheduleKey))\n  .map(record => record.session);\n\nconst missingChildren = expectedChildren\n  .filter(record => !actualKeys.has(record.scheduleKey))\n  .map(record => record.topicName);\n\nconst allExpected = [\n  ...expectedParents.map(record => record.scheduleKey),\n  ...expectedChildren.map(record => record.scheduleKey)\n];\n\nconst duplicateExpectedKeys =\n  allExpected.length !== new Set(allExpected).size;\n\nconst success =\n  missingParents.length === 0 &&\n  missingChildren.length === 0 &&\n  !duplicateExpectedKeys;\n\nreturn [{\n  json: {\n    success,\n    summary: {\n      actualWeekPlanRecords: records.length,\n      expectedParents: expectedParents.length,\n      expectedChildren: expectedChildren.length,\n      expectedTotal: allExpected.length,\n      foundExpectedKeys: allExpected.filter(\n        key => actualKeys.has(key)\n      ).length,\n      missingParents: missingParents.length,\n      missingChildren: missingChildren.length,\n      duplicateExpectedKeys\n    },\n    missingParents,\n    missingChildren\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2656,
+        -288
+      ],
+      "id": "469a6e71-9c48-47e8-9b72-3135e079d961",
+      "name": "Verify Week Plan Writes"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.success === true }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "7ba4a090-b530-437a-8204-11e81e0dbfca"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Complete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "7fc24c4f-e53e-43e6-b506-9e5da337b504",
+                    "leftValue": "={{ $json.success === false && $json.retryAttempted === false }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Retry"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "cff902f8-42a0-475c-a57c-4e538408c007",
+                    "leftValue": "={{ $json.success === false && $json.retryAttempted === true }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Failed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2848,
+        -304
+      ],
+      "id": "f221b0e0-74b2-4a9a-901d-d172c4b5bdc6",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "=topicUpdates",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        -1200
+      ],
+      "id": "22f7ae19-9252-4568-afcb-3af395569853",
+      "name": "Split Topic Updates"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $json.pageId }}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Status|select",
+              "selectValue": "={{ $json.newStatus }}"
+            },
+            {
+              "key": "Last reviewed|date",
+              "date": "={{ $json.newLastReviewed }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        288,
+        -1200
+      ],
+      "id": "e437a547-a336-4504-a6c2-0c5ea18fd1a4",
+      "name": "Update a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const expected = $(\"Split Topic Updates\").all().length;\nconst updatedItems = $input.all();\n\nif (updatedItems.length !== expected) {\n    throw new Error(\n        `Syllabus update count mismatch: expected ${expected}, received ${updatedItems.length}`\n    );\n}\n\n// Restore the original Resolve Topic Progress output\n// so downstream nodes retain the workflow data.\nconst resolved = $(\"Resolve Topic Progress\").first().json;\n\nreturn [{\n    json: {\n        ...resolved,\n        syllabusWriteResult: {\n            success: true,\n            expected,\n            updated: updatedItems.length\n        }\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        -1200
+      ],
+      "id": "8a061840-e2be-405e-8845-ebf42e2292da",
+      "name": "Verify Syllabus Updates"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Execution Settings\").first().json.allowSyllabusWrites && $json.summary.topicsChanged >0 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "8fc26b1c-f32a-4769-b73d-241c24f92ce8"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Changed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b15a5ce0-6c11-449d-a550-273bb75c34bb",
+                    "leftValue": "={{ $(\"Execution Settings\").first().json.allowSyllabusWrites }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Unchanged"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c003e3fc-6bdf-41df-a7e7-a1344de92462",
+                    "leftValue": "={{ $(\"Execution Settings\").first().json.allowSyllabusWrites }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NA"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -32,
+        -896
+      ],
+      "id": "92dca6ed-bd7b-4898-a072-bef657babd05",
+      "name": "Syllabus Update"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b9f05565-e7c8-4c4d-b718-bdb84fa74926",
+                    "leftValue": "={{   $(\"Execution Settings\").first().json.allowWeekPlanWrites }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Normalize Data\").first().json.summary.weekPlanRecords > 0 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    },
+                    "id": "8b316c99-4246-42bc-8460-dc1e46ce38d9"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Empty"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b3aa8383-67a5-405c-b81a-55b46a475bd5",
+                    "leftValue": "={{ $(\"Normalize Data\").first().json.summary.weekPlanRecords > 0 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Shift"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        576,
+        -896
+      ],
+      "id": "aec30aa2-ed66-47e9-b282-ee7ad466eabb",
+      "name": "WeekPlan Shift"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3d064867-bd01-492e-b402-3db57724a726",
+              "leftValue": "={{ $json.success}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        -256
+      ],
+      "id": "d489a2d6-de52-4834-b16a-1f876b38b0b6",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const expectedCount =\n    $(\"Normalize Data\").first().json.summary.weekPlanRecords;\n\nconst sourceItems = $(\"Read Week Plan\").all();\nconst records = sourceItems.map(item => item.json);\n\nif (records.length !== expectedCount) {\n    throw new Error(\n        `Week Plan count mismatch: expected ${expectedCount}, received ${records.length}`\n    );\n}\n\nfunction getText(value) {\n    if (value === null || value === undefined) return \"\";\n\n    if (typeof value === \"string\" || typeof value === \"number\") {\n        return String(value);\n    }\n\n    if (Array.isArray(value)) {\n        return value.map(getText).filter(Boolean).join(\"\");\n    }\n\n    if (typeof value === \"object\") {\n        return value.name ||\n            value.title ||\n            value.plain_text ||\n            value.text?.content ||\n            \"\";\n    }\n\n    return \"\";\n}\n\nfunction getDate(value) {\n    if (!value) return null;\n\n    if (typeof value === \"string\") {\n        return value.slice(0, 10);\n    }\n\n    if (typeof value === \"object\") {\n        const date = value.start || value.date?.start;\n        return date ? String(date).slice(0, 10) : null;\n    }\n\n    return null;\n}\n\nfunction getNumber(value) {\n    if (value === null || value === undefined || value === \"\") {\n        return null;\n    }\n\n    const n = Number(value);\n    return Number.isFinite(n) ? n : null;\n}\n\nfunction getBoolean(value) {\n    return value === true || value === 1 || value === \"true\";\n}\n\nfunction getRelationIds(value) {\n    const ids = [];\n\n    function collect(item) {\n        if (!item) return;\n\n        if (typeof item === \"string\") {\n            ids.push(item.includes(\":\") ? item.split(\":\").pop() : item);\n        } else if (Array.isArray(item)) {\n            item.forEach(collect);\n        } else if (typeof item === \"object\") {\n            if (item.id) ids.push(String(item.id));\n            else if (item.pageId) ids.push(String(item.pageId));\n            else Object.values(item).forEach(collect);\n        }\n    }\n\n    collect(value);\n    return [...new Set(ids)];\n}\n\nfunction getMonday(dateString) {\n    if (!dateString) return null;\n\n    const date = new Date(`${dateString}T00:00:00Z`);\n    const day = date.getUTCDay();\n    const offset = (day + 6) % 7;\n\n    date.setUTCDate(date.getUTCDate() - offset);\n\n    return date.toISOString().slice(0, 10);\n}\n\nconst output = records.map(record => {\n\n    const scheduledDate =\n        getDate(record.property_scheduled_date);\n\n    const actualCompletionDate =\n        getDate(record.property_completion_date);\n\n    // Use Scheduled Date when actual Completion Date is missing.\n    const completionDate =\n        actualCompletionDate || scheduledDate;\n\n    if (!scheduledDate) {\n        throw new Error(\n            `Missing Scheduled Date for Week Plan record: ${record.id}`\n        );\n    }\n\n    if (!completionDate) {\n        throw new Error(\n            `Unable to determine Completion Date for record: ${record.id}`\n        );\n    }\n\n    const taskKey =\n        getText(record.property_schedule_key);\n\n    if (!record.id || !taskKey) {\n        throw new Error(\n            `Missing page ID or Schedule Key: ${record.id || \"unknown\"}`\n        );\n    }\n\n    return {\n        task:\n            getText(record.property_session) ||\n            getText(record.name),\n\n        track: getText(record.property_category),\n\n        completed: getBoolean(record.property_completed),\n\n        activity: getText(record.property_planned_work),\n\n        score: getNumber(record.property_score_5),\n\n        taskKey,\n\n        plannedHours: getNumber(record.property_hours),\n\n        date: scheduledDate,\n\n        weekStarting: getMonday(scheduledDate),\n\n        topicIds: getRelationIds(record.property_topic),\n\n        completionDate,\n\n        notes: getText(record.property_notes),\n\n        sourcePageId: String(record.id)\n    };\n});\n\n\nreturn output.map(item => ({ json: item }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        -688
+      ],
+      "id": "e4d21511-62b4-4659-997c-3c83484ef25e",
+      "name": "Prepare Log Records"
+    },
+    {
+      "parameters": {
+        "jsCode": "const expectedCount = Number(\n    $(\"Normalize Data\").first().json.summary.weekPlanRecords\n);\n\n// Pages returned by the Notion Create node in this execution.\nconst createdPages = $(\"Create Log Records\")\n    .all()\n    .map(item => item.json);\n\n// Freshly retrieved pages from the Logs database.\nconst logsPages = $input.all().map(item => item.json);\n\n// Extract the IDs of pages created in this transfer.\nconst createdIds = createdPages\n    .map(page => page.id)\n    .filter(Boolean)\n    .map(String);\n\n// Extract IDs currently present in Logs.\nconst existingIds = new Set(\n    logsPages\n        .map(page => page.id)\n        .filter(Boolean)\n        .map(String)\n);\n\n// Check which newly created pages are actually present.\nconst missingIds = createdIds.filter(\n    id => !existingIds.has(id)\n);\n\nconst createdCount = createdPages.length;\nconst verifiedCount = createdIds.length - missingIds.length;\n\nconst success =\n    createdCount === expectedCount &&\n    createdIds.length === expectedCount &&\n    missingIds.length === 0;\n\nreturn [{\n    json: {\n        success,\n        expectedCount,\n        createdCount,\n        verifiedCount,\n        missingCount: missingIds.length,\n        missingIds\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        -256
+      ],
+      "id": "a27da8df-1d89-4586-b0cf-18315b68588b",
+      "name": "Verify Log Transfer"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "decc51eb-dae0-42e2-b646-c9783f807bb8",
+          "mode": "list",
+          "cachedResultName": "Study Task Logs",
+          "cachedResultUrl": "https://app.notion.com/p/72d0c3ad97494973a929d2b805177a0c"
+        },
+        "title": "={{ $json.task }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Track|select",
+              "selectValue": "={{ $json.track }}"
+            },
+            {
+              "key": "Completed|checkbox",
+              "checkboxValue": "={{ $json.completed }}"
+            },
+            {
+              "key": "Activity|rich_text",
+              "textContent": "={{ $json.activity }}"
+            },
+            {
+              "key": "Score (1–5)|number",
+              "numberValue": "={{ $json.score }}"
+            },
+            {
+              "key": "Planned Hours|number",
+              "numberValue": "={{ $json.plannedHours }}"
+            },
+            {
+              "key": "Date|date",
+              "range": "={{ $json.date }}"
+            },
+            {
+              "key": "Week Starting|date",
+              "date": "={{ $json.weekStarting }}"
+            },
+            {
+              "key": "Topic|relation",
+              "relationValue": [
+                "={{ $json.topicIds }}"
+              ]
+            },
+            {
+              "key": "Notes|rich_text",
+              "textContent": "={{ $json.notes }}"
+            },
+            {
+              "key": "Completion Date|date",
+              "date": "={{ $json.completionDate }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        496,
+        -480
+      ],
+      "id": "1ed30bc7-572c-4845-aab3-a8c078e420a2",
+      "name": "Create Log Records",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "decc51eb-dae0-42e2-b646-c9783f807bb8",
+          "mode": "list",
+          "cachedResultName": "Study Task Logs",
+          "cachedResultUrl": "https://app.notion.com/p/72d0c3ad97494973a929d2b805177a0c"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        672,
+        -480
+      ],
+      "id": "adca3cb3-5db4-470a-a658-f5d39742d2fa",
+      "name": "Read Logs",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const resolved = $(\"Resolve Topic Progress\").first().json;\n\nif (!Array.isArray(resolved.updatedTopics)) {\n    throw new Error(\n        \"Resolve Topic Progress did not provide updatedTopics.\"\n    );\n}\n\nreturn [{\n    json: resolved\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1056,
+        -672
+      ],
+      "id": "687464e9-9926-468f-a5f8-790761572511",
+      "name": "Restore Resolve Data"
+    },
+    {
+      "parameters": {
+        "operation": "archive",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}",
+          "__regex": "^([0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12})"
+        }
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        960,
+        -496
+      ],
+      "id": "a4a1a5e7-8b1b-4551-9fd0-dbeb880595f2",
+      "name": "Archive a page",
+      "credentials": {
+        "notionApi": {
+          "id": "5ytwJIo1xHicxnlU",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const expectedCount = Number(\n    $(\"Normalize Data\").first().json.summary.weekPlanRecords\n);\n\n// Reuse the original Read Week Plan node.\nconst records = $(\"Read Week Plan\").all().map(item => item.json);\n\nif (records.length !== expectedCount) {\n    throw new Error(\n        `Week Plan count mismatch: expected ${expectedCount}, received ${records.length}`\n    );\n}\n\nfunction getRelationIds(value) {\n    const ids = [];\n\n    function collect(item) {\n        if (!item) return;\n\n        if (typeof item === \"string\") {\n            ids.push(\n                item.includes(\":\") ? item.split(\":\").pop() : item\n            );\n        } else if (Array.isArray(item)) {\n            item.forEach(collect);\n        } else if (typeof item === \"object\") {\n            if (item.id) ids.push(String(item.id));\n            else if (item.pageId) ids.push(String(item.pageId));\n            else Object.values(item).forEach(collect);\n        }\n    }\n\n    collect(value);\n    return [...new Set(ids)];\n}\n\nconst children = [];\nconst parents = [];\n\nfor (const record of records) {\n\n    if (!record.id) {\n        throw new Error(\"Week Plan record is missing its page ID.\");\n    }\n\n    const parentIds = getRelationIds(\n        record.property_parent_item\n    );\n\n    if (parentIds.length > 1) {\n        throw new Error(\n            `Multiple Parent item relations found: ${record.id}`\n        );\n    }\n\n    if (parentIds.length === 1) {\n        children.push({ id: String(record.id), type: \"child\" });\n    } else {\n        parents.push({ id: String(record.id), type: \"parent\" });\n    }\n}\n\n// Children must be archived before parents.\nconst archiveItems = [...children, ...parents];\n\nreturn archiveItems.map(item => ({\n    json: {\n        id: item.id,\n        recordType: item.type\n    }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        -336
+      ],
+      "id": "8385c35b-4bf1-4e3a-96c8-7391aa5ffc16",
+      "name": "Prepare Week Plan Archive Items"
+    },
+    {
+      "parameters": {
+        "fromEmail": "uchihasanskar@gmail.com",
+        "toEmail": "dhruv.core@gmail.com",
+        "subject": "Update Failed",
+        "emailFormat": "text",
+        "text": "Pipeline failed at Week Plan Creation",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        3088,
+        -176
+      ],
+      "id": "342173c1-d3bd-4ee3-8f12-8d1ef080db60",
+      "name": "Send an Email",
+      "webhookId": "a43d28bb-8bff-4d80-ab56-0d9056e3c896",
+      "credentials": {
+        "smtp": {
+          "id": "NL7Aq0mt6WYO7J1d",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "uchihasanskar@gmail.com",
+        "toEmail": "dhruv.core@gmail.com",
+        "subject": "Week Plan Generation",
+        "emailFormat": "text",
+        "text": "Pipeline executed correctly, no errors occurred.\n\n\n\nHappy Learning!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        3088,
+        -400
+      ],
+      "id": "7f67364a-b005-4733-8dcb-c7ba3be7c1a7",
+      "name": "Send an Email1",
+      "webhookId": "a43d28bb-8bff-4d80-ab56-0d9056e3c896",
+      "credentials": {
+        "smtp": {
+          "id": "NL7Aq0mt6WYO7J1d",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "uchihasanskar@gmail.com",
+        "toEmail": "dhruv.core@gmail.com",
+        "subject": "Update Failed",
+        "emailFormat": "text",
+        "text": "Pipeline failed at Verify Log Transfer.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        976,
+        -32
+      ],
+      "id": "b9e98e69-21fc-40e1-ba4a-b5b3b0409fd5",
+      "name": "Send an Email2",
+      "webhookId": "a43d28bb-8bff-4d80-ab56-0d9056e3c896",
+      "credentials": {
+        "smtp": {
+          "id": "NL7Aq0mt6WYO7J1d",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "uchihasanskar@gmail.com",
+        "toEmail": "dhruv.core@gmail.com",
+        "subject": "Permissions Denied",
+        "emailFormat": "text",
+        "text": "Syllabus Write permission denied.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        -720
+      ],
+      "id": "a64b0d2b-d7ba-44fe-b46d-ecbebfd62834",
+      "name": "Send an Email3",
+      "webhookId": "a43d28bb-8bff-4d80-ab56-0d9056e3c896",
+      "credentials": {
+        "smtp": {
+          "id": "NL7Aq0mt6WYO7J1d",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "uchihasanskar@gmail.com",
+        "toEmail": "dhruv.core@gmail.com",
+        "subject": "Permissions Denied",
+        "emailFormat": "text",
+        "text": "Week Plan Write permission denied.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        816,
+        -1072
+      ],
+      "id": "eaefbc94-6c66-4b44-ba27-a402daf62edb",
+      "name": "Send an Email4",
+      "webhookId": "a43d28bb-8bff-4d80-ab56-0d9056e3c896",
+      "credentials": {
+        "smtp": {
+          "id": "NL7Aq0mt6WYO7J1d",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "read WEEK BLUEPRINT": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "read Study Task Logs": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Create Test Parent": {
+      "main": [
+        [
+          {
+            "node": "child test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execution Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Normalize Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Week Dates": {
+      "main": [
+        [
+          {
+            "node": "Read GATE SYLLABUS",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "read WEEK BLUEPRINT",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Week Plan",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "read Study Task Logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Data": {
+      "main": [
+        [
+          {
+            "node": "Resolve Topic Progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Topic Progress": {
+      "main": [
+        [
+          {
+            "node": "Syllabus Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execution Settings": {
+      "main": [
+        [
+          {
+            "node": "Calculate Week Dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Topics": {
+      "main": [
+        [
+          {
+            "node": "Prepare LLM Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare LLM Input": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Validate GATE Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate GATE Plan": {
+      "main": [
+        [
+          {
+            "node": "valid?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Generate Generic Tasks": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Combine Weekly Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Weekly Tasks": {
+      "main": [
+        [
+          {
+            "node": "Prepare Notion Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Notion Records": {
+      "main": [
+        [
+          {
+            "node": "WeekPlan Write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Week Plan": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Read GATE SYLLABUS": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WeekPlan Write": {
+      "main": [
+        [
+          {
+            "node": "Prepare Parent Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "valid?": {
+      "main": [
+        [
+          {
+            "node": "Generate Generic Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Parent Items": {
+      "main": [
+        [
+          {
+            "node": "Create a Parent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Parent ID Map": {
+      "main": [
+        [
+          {
+            "node": "Prepare Child Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a Parent": {
+      "main": [
+        [
+          {
+            "node": "Build Parent ID Map",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Child Items": {
+      "main": [
+        [
+          {
+            "node": "Create Child",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Child": {
+      "main": [
+        [
+          {
+            "node": "Verify Week Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Week Plan": {
+      "main": [
+        [
+          {
+            "node": "Verify Week Plan Writes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Week Plan Writes": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send an Email1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Select Topics",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Topic Updates": {
+      "main": [
+        [
+          {
+            "node": "Update a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a database page": {
+      "main": [
+        [
+          {
+            "node": "Verify Syllabus Updates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Syllabus Updates": {
+      "main": [
+        [
+          {
+            "node": "WeekPlan Shift",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Syllabus Update": {
+      "main": [
+        [
+          {
+            "node": "Split Topic Updates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WeekPlan Shift",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send an Email3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WeekPlan Shift": {
+      "main": [
+        [
+          {
+            "node": "Send an Email4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Select Topics",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Log Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Prepare Week Plan Archive Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send an Email2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Log Records": {
+      "main": [
+        [
+          {
+            "node": "Create Log Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Log Transfer": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Log Records": {
+      "main": [
+        [
+          {
+            "node": "Read Logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Logs": {
+      "main": [
+        [
+          {
+            "node": "Verify Log Transfer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Resolve Data": {
+      "main": [
+        [
+          {
+            "node": "Select Topics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive a page": {
+      "main": [
+        [
+          {
+            "node": "Restore Resolve Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Week Plan Archive Items": {
+      "main": [
+        [
+          {
+            "node": "Archive a page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "dKkx7V5DcIYP1fzs",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "76d767d1-9824-4efb-8e2e-bad1224ea767",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "196534b61ca506c2ea3270f31765d3ceaa72638a33332895affa4c750981221d"
+  },
+  "nodeGroups": [],
+  "id": "TmDzVbwi66YJQHZd",
+  "tags": []
+}
