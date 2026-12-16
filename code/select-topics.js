@@ -11,16 +11,12 @@ const context = data.context;
 // Maximum number of topics sent to the LLM.
 const MAX_TOPICS = 25;
 
+//BBBBBBBBBBBBBBBBBBBBBBB Bonus BBBBBBBBBBBBBBBBBBBBBBBBB
+const SECTION_BONUS = {};
+
 // Add extra points to sections you want to prioritize.
 // Section names must match Notion's Section values.
 // Unlisted sections receive 0 bonus.
-
-
-// ======================================================
-//BBBBBBBBBBBBBBBBBBBBBBB Bonus BBBBBBBBBBBBBBBBBBBBBBBBB
-const SECTION_BONUS = {
-    
-};
 
 // Base priority by status.
 const STATUS_POINTS = {
